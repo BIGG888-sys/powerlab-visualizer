@@ -1,24 +1,22 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+import { createFileRoute } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { Activity, RotateCcw, Zap, CircleHelp, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { NetworkCanvas } from '@/components/lab/NetworkCanvas';
+import { InspectionPanel } from '@/components/lab/InspectionPanel';
+import { getPowerState, type EquipmentId, type SupplyPhase } from '@/lib/lab/equipment';
+export const Route=createFileRoute('/')({head:()=>({meta:[{title:'AIRBASE POWER LAB — Electrical Power Engineering Visualisation'},{name:'description',content:'Explore a fictional interactive electrical power network. Inspect realistic industrial equipment, energy conversion and essential-power continuity.'},{property:'og:title',content:'AIRBASE POWER LAB — Interactive Engineering Laboratory'},{property:'og:description',content:'See, inspect and understand electrical equipment in one integrated fictional training network.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Lab});
+function Lab(){
+ const [phase,setPhase]=useState<SupplyPhase>('normal');const [selected,setSelected]=useState<EquipmentId|null>(null);const [resetKey,setResetKey]=useState(0);const [info,setInfo]=useState(false); const power=getPowerState(phase);
+ useEffect(()=>{if(phase!=='starting')return;const timer=setTimeout(()=>setPhase('backup'),4500);return()=>clearTimeout(timer)},[phase]);
+ const reset=()=>{setPhase('normal');setSelected(null);setResetKey(k=>k+1)};
+ return <div className="lab-app">
+ <header className="lab-header"><div className="brand-mark"><Activity/></div><div className="brand"><span>AIRBASE <b>POWER LAB</b></span><p>Electrical Power Engineering Visualisation</p></div><div className="header-right"><span className="lab-label"><span/>INTERACTIVE LABORATORY</span><Button variant="outline" size="sm" onClick={reset}><RotateCcw/>Reset View</Button></div></header>
+ <div className="simulation-bar"><div className="supply-control"><div className="supply-label"><Zap size={15}/><span>Normal supply</span></div><div className="segmented"><Button size="sm" variant="ghost" aria-pressed={power.normal} className={power.normal?'active':''} onClick={()=>setPhase('normal')}><span className="status-dot on"/>Available</Button><Button size="sm" variant="ghost" aria-pressed={!power.normal} className={!power.normal?'active unavailable':''} onClick={()=>{if(power.normal)setPhase('starting')}}>Unavailable</Button></div></div><div className={`system-state ${phase==='starting'?'transition-state':''}`}><span className={`status-dot ${power.normal||power.generator?'on':'transition'}`}/>{phase==='normal'?'Normal supply established':phase==='starting'?'UPS bridging · generator establishing supply':'Generator supplying essential branch'}</div><Button variant="ghost" size="icon" aria-label="About this visualisation" title="About this visualisation" onClick={()=>setInfo(!info)}><CircleHelp/></Button></div>
+ {info&&<div className="info-notice"><p>Energy pulses represent conceptual energy transfer, not literal electron movement. Generator transition timing is illustrative. Battery continuity is finite. This exhibit is not an operational switching trainer.</p><Button variant="ghost" size="icon" onClick={()=>setInfo(false)} aria-label="Dismiss notice"><X/></Button></div>}
+ <main className={`lab-main ${selected?'has-inspection':''}`}><NetworkCanvas phase={phase} selected={selected} onSelect={setSelected} resetKey={resetKey}/>{selected&&<InspectionPanel key={selected} id={selected} phase={phase} onClose={()=>setSelected(null)}/>}</main>
+ <div className="system-summary"><div><span className="summary-icon"><Zap/></span><span className="summary-label">NORMAL SOURCE<strong>{power.normal?'Utility supply':'Unavailable'}</strong></span></div><div><span className={`status-dot ${power.generator?'on':phase==='starting'?'transition':''}`}/><span className="summary-label">STANDBY GENERATOR<strong>{power.generator?'Supplying essential branch':phase==='starting'?'Starting · illustrative transition':'Ready · standby'}</strong></span></div><div><span className="status-dot on"/><span className="summary-label">UPS CONTINUITY<strong>{power.battery?'Battery → inverter → load':'Online double conversion'}</strong></span></div><div className="legend"><span><i className="legend-line normal"/>Normal supply</span><span><i className="legend-line alternate"/>Essential supply</span><span><i className="legend-line inactive"/>Inactive</span></div></div>
+ <footer className="lab-footer"><span><ShieldMark/>FICTIONAL TRAINING NETWORK — EDUCATIONAL VISUALISATION</span><span>CONCEPTUAL MODEL <i/> NOT FOR OPERATIONAL USE</span></footer>
+ </div>;
 }
+function ShieldMark(){return <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="m6 1 5 2v4c0 3-5 6-5 6S1 10 1 7V3Z" fill="none" stroke="currentColor"/></svg>}

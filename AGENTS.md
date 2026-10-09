@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the laboratory on the index route with browser-only central simulation state; this is a standalone educational exhibit without backend dependencies.
+- Store equipment descriptions and conceptual topology in typed data modules, separate from reusable SVG equipment illustrations and inspection UI; this keeps engineering content and energy state consistent.
+- Use scalable SVG equipment and cutaways with CSS motion and semantic palette tokens; this supports recognition, mobile inspection and reduced-motion accessibility without a heavy rendering engine.
