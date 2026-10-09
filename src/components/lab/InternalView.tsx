@@ -30,7 +30,7 @@ export function InternalView({id,battery}:Props){
  <g {...clickable(1)}><path d={closed?'M133 121 180 81':'M153 148 180 81'} stroke="var(--art-silver)" strokeWidth="6"/><circle cx="180" cy="81" r="6" fill={metal}/></g>
  <g {...clickable(2)}><path d="M180 81 211 64 241 82" fill="none" stroke={metal} strokeWidth="4"/><path d="m212 67 3-9 3 11 3-10 3 11 3-9" fill="none" stroke="var(--art-silver)" strokeWidth="2"/></g>
  <g {...clickable(3)}><path d="M208 169c23-14 23-23 13-38" fill="none" stroke="var(--art-amber)" strokeWidth="5"/></g>
- <g {...clickable(4)}>{Array.from({length:6},(_,i)=><ellipse key={i} cx={255+i*6} cy="142" rx="5" ry="12" fill="none" stroke={copper} strokeWidth="2"/>)}<path d="M253 142h37" stroke={metal} strokeWidth="3"/></g>
+ <g {...clickable(id==='mcb'?4:3)}>{Array.from({length:6},(_,i)=><ellipse key={i} cx={255+i*6} cy="142" rx="5" ry="12" fill="none" stroke={copper} strokeWidth="2"/>)}<path d="M253 142h37" stroke={metal} strokeWidth="3"/></g>
  <g {...clickable(isBreaker&&id==='mcb'?5:4)}>{Array.from({length:6},(_,i)=><path key={i} d={`M${105+i*6} 64v29`} stroke={metal} strokeWidth="4"/>)}</g>
  {closed&&<path d="M75 56v65h58l47-40" fill="none" stroke="var(--energized)" strokeWidth="2" strokeDasharray="4 6" className="flux-animation"/>}
  <text x="58" y="216" className="cutaway-label">{closed?'CONTACTS CLOSED — PATH COMPLETE':'CONTACTS OPEN — PATH INTERRUPTED'}</text>
@@ -69,7 +69,7 @@ export function InternalView({id,battery}:Props){
  <g {...clickable(4)}><circle cx="158" cy="111" r="85" fill={dark} stroke={metal} strokeWidth="3"/></g>
  <g {...clickable(3)}><circle cx="158" cy="111" r="75" fill="var(--art-silver)" stroke={dark} strokeWidth="4" strokeDasharray="3 4"/></g>
  <g {...clickable(2)}><circle cx="158" cy="111" r="66" fill="var(--art-shadow)"/></g>
- {[[132,85],[183,85],[132,137],[183,137]].map(([x,y],i)=><g key={i}><g {...clickable(1)}><circle cx={x} cy={y} r="24" fill={['var(--art-ceramic)','var(--art-metal)','var(--art-breaker)','var(--earth)'][i]}/></g><g {...clickable(0)}><circle cx={x} cy={y} r="13" fill={copper}/>{Array.from({length:7},(_,j)=><circle key={j} cx={x+Math.cos(j)*6} cy={y+Math.sin(j)*6} r="2" fill="var(--art-amber)"/>)}</g></g>)}<text x="83" y="225" className="cutaway-label">LAYERED CABLE CROSS-SECTION</text>
+ {([[132,85],[183,85],[132,137],[183,137]] as const).map(([x,y],i)=><g key={i}><g {...clickable(1)}><circle cx={x} cy={y} r="24" fill={['var(--art-ceramic)','var(--art-metal)','var(--art-breaker)','var(--earth)'][i]}/></g><g {...clickable(0)}><circle cx={x} cy={y} r="13" fill={copper}/>{Array.from({length:7},(_,j)=><circle key={j} cx={x+Math.cos(j)*6} cy={y+Math.sin(j)*6} r="2" fill="var(--art-amber)"/>)}</g></g>)}<text x="83" y="225" className="cutaway-label">LAYERED CABLE CROSS-SECTION</text>
  </g>}
  {id==='earth'&&<g>
  <g {...clickable(1)}><rect x="43" y="43" width="101" height="107" rx="3" fill={metal}/><rect x="63" y="65" width="65" height="43" fill={dark}/><circle cx="132" cy="139" r="5" fill={copper}/><text x="58" y="175" className="cutaway-label">ENCLOSURE</text></g>
