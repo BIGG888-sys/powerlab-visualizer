@@ -93,3 +93,5 @@
 .phone-network-utilities button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .phone-earth-note{margin:14px 16px 24px}
 @media(max-width:767px){.lab-main{min-height:0}.phone-workspace{width:100%;min-width:0}.phone-workspace .canvas-heading{padding-bottom:20px}.lab-app{max-width:100%;overflow-x:clip}.has-inspection .phone-workspace{padding-bottom:56dvh}}
+
+.brand{min-width:0}.brand>span{display:block}@media(max-width:767px){.brand{flex:1}.brand>span{font-size:14px;line-height:1.25}.lab-header .brand-mark,.lab-header .header-right{flex-shrink:0}}

@@ -4,9 +4,9 @@ import { Activity, ArrowRight, Cpu, Eye, Zap } from 'lucide-react';
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      { title: 'AIRBASE POWER LAB — Electrical Power Engineering Visualisation' },
+      { title: 'Electrical Engineering Competency — Electrical Power Engineering Visualisation' },
       { name: 'description', content: 'An interactive laboratory to see, inspect and understand a fictional facility power network.' },
-      { property: 'og:title', content: 'AIRBASE POWER LAB — Interactive Engineering Laboratory' },
+      { property: 'og:title', content: 'Electrical Engineering Competency — Interactive Engineering Laboratory' },
       { property: 'og:description', content: 'See, inspect and understand electrical equipment in one integrated fictional training network.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
@@ -26,7 +26,7 @@ function Home() {
     <div className="lab-app landing">
       <header className="lab-header">
         <div className="brand-mark"><Activity /></div>
-        <div className="brand"><span>AIRBASE <b>POWER LAB</b></span><p>Electrical Power Engineering Visualisation</p></div>
+        <div className="brand"><span>Electrical Engineering <b>Competency</b></span><p>Electrical Power Engineering Visualisation</p></div>
       </header>
       <main className="landing-main">
         <span className="section-eyebrow">INTERACTIVE ENGINEERING LABORATORY</span>

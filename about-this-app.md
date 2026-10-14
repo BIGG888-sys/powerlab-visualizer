@@ -1,10 +1,10 @@
-# About this app: AIRBASE POWER LAB
+# About this app: Electrical Engineering Competency
 
 Developer handover document. Read this before making changes.
 
 ## 1. Overview
 
-**AIRBASE POWER LAB**, subtitled *Electrical Power Engineering Visualisation*, is an interactive, educational exhibit for junior electrical trainees. It shows one **fictional** facility power network, from utility supply through transformer, breakers, switchboard and distribution down to final circuits, plus an essential-power branch made up of a standby generator, an ATS and a UPS.
+**Electrical Engineering Competency**, subtitled *Electrical Power Engineering Visualisation*, is an interactive, educational exhibit for junior electrical trainees. It shows one **fictional** facility power network, from utility supply through transformer, breakers, switchboard and distribution down to final circuits, plus an essential-power branch made up of a standby generator, an ATS and a UPS.
 
 Trainees can:
 - See recognisable SVG drawings of industrial equipment.
