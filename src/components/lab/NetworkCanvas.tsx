@@ -3,17 +3,20 @@ import { Minus, Plus, Scan, Hand, Cable, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { equipment, getPowerState, type EquipmentId, type SupplyPhase } from '@/lib/lab/equipment';
 import { EquipmentArt } from './EquipmentArt';
+import { useIsMobile } from '@/hooks/use-mobile';
+import { PhoneNetwork } from './PhoneNetwork';
 
 type Props={phase:SupplyPhase;selected:EquipmentId|null;onSelect:(id:EquipmentId)=>void;resetKey:number};
 type Node={id:EquipmentId;x:number;y:number;w:number;size?:number};
 const nodes:Node[]=[{id:'utility',x:88,y:161,w:130},{id:'transformer',x:278,y:155,w:165},{id:'mccb',x:442,y:167,w:91,size:100},{id:'switchboard',x:612,y:153,w:190},{id:'distribution',x:838,y:152,w:152},{id:'lighting',x:1044,y:117,w:131},{id:'mcb',x:943,y:305,w:70,size:87},{id:'fan',x:1053,y:305,w:125},{id:'generator',x:289,y:508,w:212},{id:'ats',x:613,y:508,w:147},{id:'ups',x:842,y:508,w:147},{id:'essential',x:1053,y:508,w:147}];
 export function NetworkCanvas(props:Props){return <Canvas key={props.resetKey} {...props}/>}
 function Canvas({phase,selected,onSelect}:Props){
- const power=getPowerState(phase); const [zoom,setZoom]=useState(1);const [offset,setOffset]=useState({x:0,y:0}); const pointers=useRef(new Map<number,{x:number;y:number}>());const distance=useRef(0);const last=useRef({x:0,y:0}); const dragged=useRef(false);
+ const mobile=useIsMobile(); const power=getPowerState(phase); const [zoom,setZoom]=useState(1);const [offset,setOffset]=useState({x:0,y:0}); const pointers=useRef(new Map<number,{x:number;y:number}>());const distance=useRef(0);const last=useRef({x:0,y:0}); const dragged=useRef(false);
  const energised=(id:EquipmentId)=>id==='essential'||id==='ups'?true:id==='generator'?power.generator:id==='ats'?power.ats:power.normal;
  const line=(d:string,on:boolean,kind='normal',related:EquipmentId[]=[])=> <g className={`connection ${on?'energized':''} ${kind} ${selected&&related.includes(selected)?'connection-selected':''}`}><path d={d} className="connection-base"/>{on&&<path d={d} className="energy-pulse"/>}</g>;
  const start=(e:React.PointerEvent<SVGSVGElement>)=>{pointers.current.set(e.pointerId,{x:e.clientX,y:e.clientY});last.current={x:e.clientX,y:e.clientY};dragged.current=false;if(pointers.current.size===2){const [a,b]=[...pointers.current.values()];if(a&&b)distance.current=Math.hypot(a.x-b.x,a.y-b.y)}};
  const move=(e:React.PointerEvent<SVGSVGElement>)=>{if(!pointers.current.has(e.pointerId))return;e.currentTarget.setPointerCapture(e.pointerId);const prior=pointers.current.get(e.pointerId);pointers.current.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.current.size===2){const [a,b]=[...pointers.current.values()];if(!a||!b)return;const dist=Math.hypot(a.x-b.x,a.y-b.y);if(distance.current>0)setZoom(z=>Math.min(2.4,Math.max(.65,z*dist/distance.current)));distance.current=dist;dragged.current=true;}else if(prior){const dx=e.clientX-last.current.x,dy=e.clientY-last.current.y;if(Math.abs(dx)+Math.abs(dy)>2)dragged.current=true;const rect=e.currentTarget.getBoundingClientRect();setOffset(o=>({x:o.x+dx*1160/rect.width,y:o.y+dy*760/rect.height}));last.current={x:e.clientX,y:e.clientY}}};
+ if(mobile)return <PhoneNetwork phase={phase} selected={selected} onSelect={onSelect}/>;
  return <div className="network-workspace">
  <div className="canvas-heading"><div><span className="section-eyebrow">LIVE SYSTEM VISUALISATION</span><h1>Facility power network<span className="live-indicator"><span/>LIVE</span></h1></div><span className="canvas-version">NETWORK 01 <span>/</span> RADIAL DISTRIBUTION</span></div>
  <div className="network-viewport">

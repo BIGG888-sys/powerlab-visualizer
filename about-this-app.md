@@ -17,7 +17,7 @@ What it deliberately is **not**: a quiz app, a learning management system, a das
 
 | URL | File | Purpose |
 | --- | --- | --- |
-| `/` | `src/routes/index.tsx` | Home page with a short intro, three feature cards, a tip for phones, and the **Enter simulation** button |
+| `/` | `src/routes/index.tsx` | Home page with a short intro, three feature cards, a phone scrolling tip, and the **Enter simulation** button |
 | `/lab` | `src/routes/lab.tsx` | The full simulation: header, simulation bar with the power switch, network canvas, inspection panel, system summary and footer |
 
 In the lab, the logo in the header links back to `/`. Each route defines its own `head()` with a unique title, description and og tags. Keep it that way.
@@ -52,6 +52,7 @@ src/
   components/lab/
     NetworkCanvas.tsx SVG network (viewBox 1160x760): node positions, connection
                       paths, energy pulses, pan/drag, pinch and wheel zoom, zoom tools
+    PhoneNetwork.tsx  Phone-width vertical SVG network; normal page scrolling, no canvas pan or zoom
     EquipmentArt.tsx  Reusable SVG drawing per EquipmentId (powered/running props)
     InternalView.tsx  Cutaway views with labelled internal parts
     InspectionPanel.tsx Side panel on desktop, expandable bottom sheet on phones
@@ -86,7 +87,7 @@ The power switch is a `role="switch"` button with the `.power-switch` styles. It
 - Semantic state colours, always used as CSS variables: `--energized` (green), `--transitional` (amber), `--inactive` (grey), `--earth`, plus `--panel`, `--grid`, `--light-glow` and the `--art-*` palette used by the equipment drawings.
 - Never hardcode colours such as `text-white` or `#hex` in components. Add a token to `styles.css` instead.
 - Motion is CSS-only (energy pulses, switch pulse). `prefers-reduced-motion` turns off all animation.
-- **Breakpoints:** 1100px (compact desktop) and **767px** (phone). On phones, the network SVG is a fixed-width surface you can pan, and the inspection panel becomes a bottom sheet (56dvh, expandable to 89dvh).
+- **Breakpoints:** 1100px (compact desktop) and **767px** (phone). On phones, PhoneNetwork renders a screen-width vertical SVG with readable equipment labels and live source connections. Users scroll the page normally, with no canvas pan or zoom controls. Desktop retains the original canvas. The inspection panel remains a bottom sheet (56dvh, expandable to 89dvh).
 
 ## 8. Product rules and conventions (do not break)
 
@@ -118,13 +119,14 @@ Tests:
 2. Draw it in `EquipmentArt.tsx` (viewBox `0 0 200 170`) and respect the `powered` prop.
 3. If it has internal detail, add its cutaway in `InternalView.tsx`.
 4. Place it in the `nodes` array in `NetworkCanvas.tsx` (x, y, width) and add `line(...)` connection paths with the right supply flag and `related` ids.
-5. Update the energised logic (`energised` in NetworkCanvas, `powered` in InspectionPanel) if its supply source is unusual.
+5. Add the equipment and its connections to PhoneNetwork.tsx for the phone layout.
+6. Update the energised logic (`energised` in NetworkCanvas, `powered` in InspectionPanel) if its supply source is unusual.
 
 **Adding a new supply state:** extend `SupplyPhase` and `getPowerState`, add tests, then update the switch, the status text and the system summary in `lab.tsx`, and the node state labels in `NetworkCanvas.tsx`.
 
 ## 11. Known limitations and next ideas
 
-- The network is still dense on phones held upright. Users are advised to rotate their phone. A dedicated phone layout (for example a vertical list or a stepped view) would help.
+- The phone network uses a long vertical layout to preserve equipment readability and both supply branches. Some page scrolling is required; the entire network is not simultaneously visible.
 - Transition timing is illustrative, not physical. Battery runtime is not modelled.
 - Nothing is saved between visits.
 - Some shadcn components and their packages are unused and could be trimmed.

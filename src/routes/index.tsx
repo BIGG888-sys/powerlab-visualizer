@@ -38,7 +38,7 @@ function Home() {
             <div key={f.title} className="landing-card"><f.icon size={20} /><h2>{f.title}</h2><p>{f.text}</p></div>
           ))}
         </div>
-        <p className="landing-tip">Tip for phones: turn your device sideways for the best view. Drag to move around the network and pinch to zoom.</p>
+        <p className="landing-tip">On phones, follow the network by scrolling down. Tap any equipment to inspect it.</p>
       </main>
       <footer className="lab-footer"><span>FICTIONAL TRAINING NETWORK — EDUCATIONAL VISUALISATION</span><span>CONCEPTUAL MODEL · NOT FOR OPERATIONAL USE</span></footer>
     </div>
