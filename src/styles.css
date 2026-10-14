@@ -95,3 +95,12 @@
 @media(max-width:767px){.lab-main{min-height:0}.phone-workspace{width:100%;min-width:0}.phone-workspace .canvas-heading{padding-bottom:20px}.lab-app{max-width:100%;overflow-x:clip}.has-inspection .phone-workspace{padding-bottom:56dvh}}
 
 .brand{min-width:0}.brand>span{display:block}@media(max-width:767px){.brand{flex:1}.brand>span{font-size:14px;line-height:1.25}.lab-header .brand-mark,.lab-header .header-right{flex-shrink:0}}
+
+@media(max-width:767px){
+ .simulation-bar{position:sticky;top:0;z-index:40;background:var(--panel);min-height:0;padding:10px 16px; padding-top:calc(10px + env(safe-area-inset-top));box-shadow:0 4px 14px var(--art-ground)}
+ .simulation-bar .supply-label{display:none}
+ .simulation-bar .supply-control{min-width:0;gap:0}
+ .simulation-bar .power-switch{min-height:48px;animation:none}
+ .simulation-bar .system-state{margin-top:6px;line-height:1.5}
+ .inspection-panel{max-height:calc(100dvh - 130px - env(safe-area-inset-top))}
+}

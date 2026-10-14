@@ -79,7 +79,7 @@ Key types in `equipment.ts`:
 4. Tapping "Tap to restore power" returns the phase to **normal**.
 5. **Reset View** sets the phase back to normal, closes the inspection panel and remounts the canvas through `resetKey`, which resets zoom and pan.
 
-The power switch is a `role="switch"` button with the `.power-switch` styles. It is intentionally large, pulsing and labelled so users understand it is the main control. Keep it obvious.
+The power switch is a `role="switch"` button with the `.power-switch` styles. It is intentionally large, pulsing and labelled so users understand it is the main control. Keep it obvious. On phones, the simulation bar sticks to the top of the viewport while the network scrolls, keeping the cut/restore power switch and current supply status accessible. The redundant control introduction is hidden for a compact bar. Its opaque background, safe-area padding and stacking order keep it readable above the network and inspection sheet; the sheet height is capped to leave room for the controls.
 
 ## 7. Design system
 
